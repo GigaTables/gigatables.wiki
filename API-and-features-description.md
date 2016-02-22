@@ -29,3 +29,30 @@ Where:
 - **ajax** element contains the main script, that will load table content
 - **columns** actual columns for a table
 
+HTML table structure skeleton, that matches former configuration:
+
+```html
+    <table id="gigatable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Types</th>
+          <th>Info</th>
+        </tr>
+      </thead>
+      <tfoot>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Types</th>
+          <th>Info</th>
+        </tr>
+    </tfoot>
+  </table>
+``` 
+Make sure they fit together (html table columns and json columns), it may run anyway, but the results and Your experience will be cleaner and better if they will. 
