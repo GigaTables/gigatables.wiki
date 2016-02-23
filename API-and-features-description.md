@@ -126,3 +126,64 @@ Each **field** has the following properties:
 - **type** - the type of a field, there are plenty types - ex.: email, password, text, textarea, file, date etc.
 - **values** - needed for html elements like select, checkbox, radio, it contains key=value pairs to fill name attr of a specified field and it`s value which user will see.
 - **attrs** - contains an array of a tag attributes needed to gear the element ex.: pattern, required, etc
+
+### Advanced settings for DataTable: 
+```javascript
+        $('#gigatable').GigaTable({
+          struct: {// all in
+            search: ['top', 'bottom'],
+            rowsSelector: ['asc', 'top', 'bottom'],
+            pagination: ['bottom']
+          },
+          lang: 'en', // english default
+          perPageRows: [25, 50, 100, 200, 500],
+          defaultPerPage: 50,
+          ajax: 'gigatables.php',
+          columns: [
+            {// include all defaults
+              data: "id",
+              sortable: true,
+              visible: true,
+              searchable: true,
+              discreteSearch: true, // false by default 
+              discreteSearchValue: function (title) {
+                return 'Поиск по полю ' + title;
+              }
+            },
+            {data: "desc", sortable: false},
+            {data: "title"},
+            {
+              data: "date",
+              searchable: false
+            },
+            {
+              data: "info",
+              //              visible: false
+            }
+
+          ],
+          columnOpts: [
+            {
+              render: function (data, row, type) {
+                return '<div><form method="post" class="accForm" action=""><input type="hidden" name="action" value="forms" /><input type="hidden" name="id" value="' + row.id + '" /><div>' + data + '</div></form></div>';
+              },
+              target: 2
+            },
+            {
+              render: function (data, row, type) {
+                return '<div><form method="post" class="accForm" action=""><input type="hidden" name="action" value="forms" /><input type="hidden" name="id" value="' + row.id + '" /><div>' + data + '</div></form></div>';
+              },
+              target: 3
+            }
+          ],
+          tableOpts: {
+            buttons: [
+              {extended: "editor_create", editor: editor},
+              {extended: "editor_edit", editor: editor},
+              {extended: "editor_remove", editor: editor}
+            ],
+            buttonsPosition: ['top', 'bottom'],
+            theme: 'std'
+          }
+        });
+```
